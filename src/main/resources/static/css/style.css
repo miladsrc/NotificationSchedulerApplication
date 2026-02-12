@@ -1,0 +1,111 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-sec: #6b7280;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+body { background: var(--bg); color: var(--text-main); min-height: 100vh; padding: 20px; }
+
+.container { max-width: 1000px; margin: 0 auto; }
+
+/* Header */
+header {
+    background: linear-gradient(135deg, var(--primary), #818cf8);
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+    margin-bottom: 30px;
+}
+
+header h1 { font-size: 1.5rem; margin-bottom: 5px; }
+header p { opacity: 0.9; font-size: 0.9rem; }
+
+/* Status Badge */
+.status-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.status-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: #ccc;
+    transition: all 0.3s ease;
+}
+.status-dot.active { background: #4ade80; box-shadow: 0 0 10px #4ade80; }
+.status-dot.inactive { background: #f87171; }
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+h2 { font-size: 1.1rem; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+
+/* Buttons */
+.controls { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px; }
+
+.btn {
+    border: none; padding: 12px 24px; border-radius: 12px;
+    font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-success { background: var(--success); color: white; }
+.btn-secondary { background: #e5e7eb; color: var(--text-main); }
+
+/* Config Grid */
+.config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.config-item { background: #f9fafb; padding: 15px; border-radius: 10px; text-align: center; }
+.config-item .label { display: block; font-size: 0.85rem; color: var(--text-sec); margin-bottom: 5px; }
+.config-item .value { font-family: monospace; font-size: 1.1rem; font-weight: bold; color: var(--primary); }
+
+/* History List */
+.history-list { max-height: 300px; overflow-y: auto; margin-top: 15px; }
+.history-item {
+    padding: 15px; border-radius: 10px; background: #f9fafb; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-right: 4px solid transparent;
+}
+.history-item.success { border-right-color: var(--success); }
+.history-item.failed { border-right-color: var(--danger); }
+.history-time { font-size: 0.85rem; color: var(--text-sec); }
+.history-msg { font-weight: 500; }
+
+/* Toast Notifications */
+.toast-container { position: fixed; bottom: 20px; left: 20px; z-index: 1000; }
+.toast {
+    background: #333; color: white; padding: 12px 24px; border-radius: 8px;
+    margin-top: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease-out forwards; display: flex; align-items: center; gap: 10px;
+}
+.toast.success { background: var(--success); }
+.toast.error { background: var(--danger); }
+
+@keyframes slideIn {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

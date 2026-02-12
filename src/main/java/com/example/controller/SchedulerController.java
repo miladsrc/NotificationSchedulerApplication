@@ -1,73 +1,55 @@
+package com.example.controller;
 
+import com.example.service.SchedulerService;
 import com.example.model.ExecutionHistory;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Service;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
-@Service
-public class SchedulerService {
+@RestController
+@RequestMapping("/api/scheduler")
+@CrossOrigin(origins = "*")
+public class SchedulerController {
 
-    private boolean isEnabled = true; // فلگ برای کنترل وضعیت اجرا
-    private final List<ExecutionHistory> historyList = new ArrayList<>();
+    private final SchedulerService schedulerService;
 
-    // --- متدهای جدیدی که کنترلر نیاز داره (و قبلاً نداشتی) ---
-
-    public void startScheduler() {
-        this.isEnabled = true;
-        logHistory("Scheduler Started Manually", "SUCCESS");
-        System.out.println(">>> Scheduler فعال شد.");
+    public SchedulerController(SchedulerService schedulerService) {
+        this.schedulerService = schedulerService;
     }
 
-    public void stopScheduler() {
-        this.isEnabled = false;
-        logHistory("Scheduler Stopped Manually", "WARNING");
-        System.out.println(">>> Scheduler متوقف شد.");
+    @GetMapping("/status")
+    public ResponseEntity<Map<String, Object>> getStatus() {
+        // فرض بر این است که متد getStatus در سرویس شما وجود دارد
+        // اگر نیست، باید آن را در SchedulerService اضافه کنید
+        return ResponseEntity.ok(Map.of(
+                "enabled", schedulerService.isSchedulerEnabled(),
+                "fixedRate", 5000, // مقدار واقعی را از کانفیگ بگیرید
+                "cronExpression", "-"
+        ));
     }
 
-    public boolean isSchedulerEnabled() {
-        return this.isEnabled;
-    }
-
-    // --- لاجیک اصلی زمان‌بندی ---
-
-    @Scheduled(fixedRate = 5000) // هر ۵ ثانیه
-    public void scheduledTask() {
-        if (!isEnabled) {
-            // اگر غیرفعال بود، هیچ کاری نکن
-            return;
+    @PostMapping("/toggle")
+    public ResponseEntity<Map<String, Object>> toggleScheduler(
+            @RequestBody Map<String, Boolean> payload) {
+        boolean enable = payload.get("enabled");
+        if (enable) {
+            schedulerService.startScheduler();
+        } else {
+            schedulerService.stopScheduler();
         }
-        executeTask();
+        return ResponseEntity.ok(Map.of("success", true, "message", enable ? "زمان‌بند فعال شد" : "زمان‌بند متوقف شد"));
     }
 
-    // این متد هم برای اجرای خودکار استفاده میشه هم دستی (توسط دکمه)
-    public void executeTask() {
-        System.out.println("--- Task Executed at " + LocalDateTime.now());
-        // اینجا لاجیک اصلی بیزینس شما قرار میگیره
-
-        // ثبت در تاریخچه
-        logHistory("Task executed successfully", "SUCCESS");
+    @PostMapping("/trigger")
+    public ResponseEntity<Map<String, Object>> manualTrigger() {
+        schedulerService.executeTask(); // اجرای دستی
+        return ResponseEntity.ok(Map.of("success", true, "message", "تسک با موفقیت اجرا شد"));
     }
 
-    // --- مدیریت تاریخچه ---
-
-    public List<ExecutionHistory> getHistory() {
-        // برگرداندن کپی لیست برای جلوگیری از خطای همزمانی
-        return new ArrayList<>(historyList);
-    }
-
-    private void logHistory(String message, String status) {
-        ExecutionHistory history = new ExecutionHistory();
-        history.setMessage(message);
-        history.setStatus(status);
-        history.setExecutionTime(LocalDateTime.now());
-
-        // نگه داشتن فقط ۱۰ رکورد آخر (برای جلوگیری از پر شدن حافظه)
-        if (historyList.size() >= 10) {
-            historyList.remove(0);
-        }
-        historyList.add(history);
+    @GetMapping("/history")
+    public ResponseEntity<List<ExecutionHistory>> getHistory() {
+        return ResponseEntity.ok(schedulerService.getHistory());
     }
 }

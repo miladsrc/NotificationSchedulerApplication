@@ -3,64 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مدیریت Scheduler - Notification System</title>
+    <title>پنل مدیریت Scheduler</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+
 <div class="container">
     <header>
-        <h1>🔔 مدیریت Scheduler نوتیفیکیشن</h1>
+        <div class="header-content">
+            <h1>🔔 داشبورد کنترل سیستم</h1>
+            <p>مدیریت زمان‌بندی و نظارت بر اجراها</p>
+        </div>
         <div class="status-badge" id="statusBadge">
             <span class="status-dot"></span>
-            <span class="status-text">در حال بارگذاری...</span>
+            <span class="status-text">در حال اتصال...</span>
         </div>
     </header>
 
-    <!-- بخش کنترل -->
-    <section class="control-panel">
-        <h2>کنترل Scheduler</h2>
-
-        <div class="controls">
-            <button id="toggleBtn" class="btn btn-primary" onclick="toggleScheduler()">
-                <span id="toggleBtnText">⏸️ توقف</span>
-            </button>
-
-            <button class="btn btn-success" onclick="manualTrigger()">
-                ▶️ اجرای دستی
-            </button>
-
-            <button class="btn btn-secondary" onclick="refreshStatus()">
-                🔄 بروزرسانی
-            </button>
-        </div>
-    </section>
-
-    <!-- بخش تنظیمات فعلی -->
-    <section class="config-panel">
-        <h2>تنظیمات فعلی</h2>
-        <div class="config-grid">
-            <div class="config-item">
-                <label>Fixed Rate:</label>
-                <span id="fixedRate">-</span>
+    <main>
+        <!-- پنل کنترل -->
+        <section class="card control-panel">
+            <div class="section-header">
+                <h2>🎛️ عملیات اجرایی</h2>
             </div>
-            <div class="config-item">
-                <label>Cron Expression:</label>
-                <span id="cronExpr">-</span>
-            </div>
-        </div>
-    </section>
+            <div class="controls">
+                <button id="btnToggle" class="btn btn-primary">
+                    <span class="icon">⏳</span>
+                    <span class="text">تغییر وضعیت</span>
+                </button>
 
-    <!-- بخش تاریخچه -->
-    <section class="history-panel">
-        <h2>تاریخچه اجراها</h2>
-        <div class="history-controls">
-            <button class="btn btn-sm" onclick="loadHistory()">🔄 بروزرسانی</button>
-        </div>
-        <div id="historyContainer" class="history-list">
-            <p class="loading">در حال بارگذاری...</p>
-        </div>
-    </section>
+                <button id="btnTrigger" class="btn btn-success">
+                    <span class="icon">🚀</span>
+                    <span>اجرای فوری</span>
+                </button>
+
+                <button id="btnRefresh" class="btn btn-secondary">
+                    <span class="icon">🔄</span>
+                    <span>بروزرسانی</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- پنل وضعیت -->
+        <section class="card config-panel">
+            <div class="config-grid">
+                <div class="config-item">
+                    <span class="label">فاصله زمانی (Rate)</span>
+                    <span class="value" id="valFixedRate">---</span>
+                </div>
+                <div class="config-item">
+                    <span class="label">عبارت کرون (Cron)</span>
+                    <span class="value" id="valCron">---</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- پنل تاریخچه -->
+        <section class="card history-panel">
+            <div class="section-header">
+                <h2>📜 گزارش عملکرد</h2>
+                <span class="badge" id="historyCount">0 رکورد</span>
+            </div>
+            <div id="historyContainer" class="history-list">
+                <div class="empty-state">داده‌ای یافت نشد</div>
+            </div>
+        </section>
+    </main>
 </div>
+
+<!-- کانتینر برای پیام‌های نوتیفیکیشن -->
+<div id="toastContainer" class="toast-container"></div>
 
 <script src="/js/app.js"></script>
 </body>
